@@ -7,7 +7,7 @@ new keywords, and new features.
 
 ```bash
 # 1. Fork & clone
-git clone https://github.com/<your-username>/electron-automation-library.git
+git clone https://github.com/mahajanmalay/electron-automation-library.git
 cd electron-automation-library
 
 # 2. Create a virtual environment
