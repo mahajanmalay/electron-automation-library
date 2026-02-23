@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electron Demo App</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 3rem 4rem;
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #4fc3f7;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: #90a4ae;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #90a4ae;
+      margin-bottom: 0.4rem;
+    }
+
+    #name-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 1.25rem;
+    }
+
+    #name-input:focus { border-color: #4fc3f7; }
+
+    #greet-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: linear-gradient(90deg, #4fc3f7, #0288d1);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    #greet-btn:hover  { opacity: 0.9; }
+    #greet-btn:active { transform: scale(0.98); }
+
+    #greeting-result {
+      margin-top: 1.5rem;
+      min-height: 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #a5d6a7;
+      transition: color 0.3s;
+    }
+
+    #greeting-result.error { color: #ef9a9a; }
+
+    .badge {
+      display: inline-block;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #546e7a;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 99px;
+      padding: 0.25rem 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Electron Demo App</h1>
+    <p class="subtitle">Sample app for electron-automation-library</p>
+
+    <label for="name-input">Your Name</label>
+    <input
+      type="text"
+      id="name-input"
+      placeholder="e.g. Robot Framework"
+      autocomplete="off"
+    />
+
+    <button id="greet-btn">Greet</button>
+
+    <p id="greeting-result"></p>
+
+    <span class="badge">🤖 Powered by electron-automation</span>
+  </div>
+
+  <script>
+    const input  = document.getElementById("name-input");
+    const button = document.getElementById("greet-btn");
+    const result = document.getElementById("greeting-result");
+
+    button.addEventListener("click", () => {
+      const name = input.value.trim();
+      result.classList.remove("error");
+
+      if (!name) {
+        result.textContent = "Please enter your name";
+        result.classList.add("error");
+      } else {
+        result.textContent = `Hello, ${name}!`;
+      }
+    });
+  </script>
+</body>
+</html>

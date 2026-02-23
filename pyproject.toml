@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "electron-automation"
+version = "0.1.0"
+description = "Automate Electron.js desktop apps with Selenium or Robot Framework"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [
+    { name = "Malay Mahajan", email = "malaymahajan.mm@gmail.com" },
+]
+keywords = [
+    "electron",
+    "automation",
+    "selenium",
+    "robot-framework",
+    "desktop-testing",
+    "chromedriver",
+    "e2e",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "selenium>=4.0",
+    "robotframework>=5.0",
+]
+
+[project.optional-dependencies]
+webdriver-manager = [
+    "webdriver-manager>=3.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-mock>=3.0",
+    "webdriver-manager>=3.0",
+    "black",
+    "ruff",
+    "build",
+    "twine",
+]
+
+[project.urls]
+Homepage = "https://github.com/malaymahajan/electron-automation-library"
+Documentation = "https://github.com/malaymahajan/electron-automation-library#readme"
+Repository = "https://github.com/malaymahajan/electron-automation-library"
+"Bug Tracker" = "https://github.com/malaymahajan/electron-automation-library/issues"
+"Blog Post" = "https://medium.com/@malaymahajan.mm/automating-an-electron-js-desktop-application-using-selenium-robot-framework-4d54420227d5"
+
+[tool.hatch.build.targets.wheel]
+packages = ["electron_automation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "W"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
